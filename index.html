@@ -97,13 +97,40 @@
         transform: translateY(-15px) rotate(270deg);
       }
     }
+
+    /* === Mode responsif === */
+    @media (max-width: 768px) {
+      body {
+        justify-content: flex-start;
+        padding-top: 20%;
+      }
+
+      h1 {
+        font-size: 36px; /* fix size, tidak mengecil */
+      }
+
+      p {
+        font-size: 18px; /* fix size */
+      }
+
+      .note {
+        font-size: 14px; /* tetap enak dibaca */
+      }
+
+      .char {
+        font-size: 20px !important; /* kunci ukuran random char tetap besar */
+      }
+    }
   </style>
 </head>
 
 <body>
   <h1>wijayaka.me</h1>
-  <p>I don't want to hurt you or anybody so please forget about me. Just try. Find yourself a better friend.</p>
-  <div class="note">~Tap Background to music~</div>
+  <p>
+    This site is currently under development.<br>
+    Stay tuned for something exciting.<br>
+  </p>
+  <div class="note">~Tap Background to play music~</div>
 
   <div id="decorative-text"></div>
 
@@ -152,7 +179,7 @@
         span.style.left = pos.x + 'px';
         span.style.top = pos.y + 'px';
         span.style.color = randomColor;
-        span.style.fontSize = (16 * sizeVariation) + 'px';
+        span.style.fontSize = (22 * sizeVariation) + 'px'; // tetap cukup besar
         span.style.animationDelay = animationDelay + 's';
 
         container.appendChild(span);
