@@ -6,6 +6,9 @@
   <title>wijayaka.me - Development</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Google Fonts: Anonymous Pro -->
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
     body {
       margin: 0;
@@ -17,7 +20,7 @@
       align-items: center;
       flex-direction: column;
       text-align: center;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: 'Anonymous Pro', monospace;
       overflow: hidden;
     }
 
@@ -36,6 +39,16 @@
       font-size: 18px;
       line-height: 1.5;
       margin: 5px 20px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .note {
+      font-size: 14px;
+      font-weight: bold;
+      font-style: italic;
+      color: #FF005C;
+      margin-top: 10px;
       z-index: 10;
       position: relative;
     }
@@ -67,7 +80,6 @@
     }
 
     @keyframes float {
-
       0%,
       100% {
         transform: translateY(0px) rotate(0deg);
@@ -90,7 +102,11 @@
 
 <body>
   <h1>wijayaka.me</h1>
-  <p>I am going to put myself to sleep now for a bit longer than usual. Call it Eternity</p>
+  <p>
+    This site is currently under development.
+    Stay tuned for something exciting.<br>
+  </p>
+  <div class="note">~Tap Background to music~</div>
 
   <div id="decorative-text"></div>
 
