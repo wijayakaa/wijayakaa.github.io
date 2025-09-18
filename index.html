@@ -3,10 +3,10 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>wijayaka.me - Development</title>
+  <title>wijayaka.me</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Google Fonts: Anonymous Pro -->
+  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
@@ -14,7 +14,7 @@
       margin: 0;
       padding: 0;
       height: 100vh;
-      background-color: #FFF34F;
+      background-color: #3B0270; 
       display: flex;
       justify-content: center;
       align-items: center;
@@ -25,17 +25,20 @@
     }
 
     h1 {
-      font-size: 36px;
-      color: #FF005C;
+      font-size: 40px;
+      color: #FFF1F1;
       font-weight: bold;
+      margin-bottom: 15px;
       z-index: 10;
       position: relative;
-      margin-bottom: 20px;
+      display: inline-block;
+      border-bottom: 3px dashed #E9B3FB;
+      padding-bottom: 5px;
     }
 
     p {
       max-width: 600px;
-      color: #FF005C;
+      color: #FFF1F1;
       font-size: 18px;
       line-height: 1.5;
       margin: 5px 20px;
@@ -47,10 +50,24 @@
       font-size: 14px;
       font-weight: bold;
       font-style: italic;
-      color: #FF005C;
+      color: #E9B3FB;
       margin-top: 10px;
       z-index: 10;
       position: relative;
+    }
+
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-20deg);
+      font-size: 100px;
+      font-weight: bold;
+      color: rgba(233, 179, 251, 0.07);
+      white-space: nowrap;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
     }
 
     #decorative-text {
@@ -60,8 +77,8 @@
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 1;
       overflow: hidden;
+      z-index: 1;
     }
 
     .char {
@@ -71,7 +88,6 @@
       transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
       display: inline-block;
       animation: float 4s ease-in-out infinite;
-      pointer-events: none;
     }
 
     .char.visible {
@@ -80,19 +96,15 @@
     }
 
     @keyframes float {
-      0%,
-      100% {
+      0%, 100% {
         transform: translateY(0px) rotate(0deg);
       }
-
       25% {
         transform: translateY(-10px) rotate(90deg);
       }
-
       50% {
         transform: translateY(-5px) rotate(180deg);
       }
-
       75% {
         transform: translateY(-15px) rotate(270deg);
       }
@@ -103,16 +115,17 @@
 <body>
   <h1>wijayaka.me</h1>
   <p>
-    This site is currently under development.
-    Stay tuned for something exciting.<br>
+    A place for coding experiments, random ideas, and free space.<br>
+    Not much content yet, but it will become a creative playground.<br>
+    Stay tuned for the updates
   </p>
-  <div class="note">~Tap Background to music~</div>
+  <div class="note">~Tap background to play music~</div>
 
+  <div class="watermark">WIJAYAKA</div>
   <div id="decorative-text"></div>
 
-  <!-- Musik autoplay -->
   <audio id="bg-music" autoplay loop muted>
-    <source src="iki-jawabane.mp3" type="audio/mpeg">
+    <source src="win-or-lose.mp3" type="audio/mpeg">
     Your browser does not support the audio element.
   </audio>
 
@@ -129,9 +142,9 @@
     });
 
     function spreadText() {
-      const decorativeText = "*.:·˖˚᯽‧⁺⊹⋆★☆☽☾♡♪♬✦✧✩✮✰✶✿❀⟡𓆩𓆪𖥔𖦹｡･";
+      const decorativeText = "✦✧✩★☆☽☾♪♬✿❀❁♡✪✫✬✭✮✯ꫂ❁❃❋✵✶✷✸✹✺✻✼✽✾✿";
       const container = document.getElementById('decorative-text');
-      const chars = Array.from(decorativeText).filter(char => char.trim() !== '');
+      const chars = Array.from(decorativeText);
 
       const getRandPos = () => {
         const vw = window.innerWidth;
@@ -146,8 +159,9 @@
       chars.forEach((char, index) => {
         const span = document.createElement('span');
         const pos = getRandPos();
-        const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
-        const sizeVariation = 0.8 + Math.random() * 0.8;
+        const colors = ["#6F00FF", "#E9B3FB", "#FFF1F1", "#FF66B2"];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        const sizeVariation = 0.8 + Math.random() * 1.2;
         const animationDelay = Math.random() * 2;
 
         span.textContent = char;
@@ -155,14 +169,14 @@
         span.style.left = pos.x + 'px';
         span.style.top = pos.y + 'px';
         span.style.color = randomColor;
-        span.style.fontSize = (16 * sizeVariation) + 'px';
+        span.style.fontSize = (20 * sizeVariation) + 'px';
         span.style.animationDelay = animationDelay + 's';
 
         container.appendChild(span);
 
         setTimeout(() => {
           span.classList.add('visible');
-        }, index * 150 + Math.random() * 300);
+        }, index * 120 + Math.random() * 300);
       });
     }
 
