@@ -1,125 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>velazvellavellaz vella</title>
-  <style>
-    html, body {
-      overflow: hidden;
-      padding: 0;
-      margin: 0;
-      height: 100%;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>velazvellavellaz vella</title>
+    <style>
+        /* Intro overlay */
+        #intro {
+            position: fixed;
+            inset: 0;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 9999;
+            font-family: 'Anonymous Pro', monospace;
+            padding: 20px;
+            color: black;
+            line-height: 1.6;
+            font-size: 18px;
+            opacity: 1;
+            transition: opacity 2s ease;
+        }
 
-    body {
-      position: relative;
-      background: #3B0270;
-    }
+        /* Vignette effect */
+        #intro::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.4) 100%);
+            pointer-events: none;
+        }
 
-    .container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-    }
+        /* Noise effect */
+        #intro::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.15;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
 
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
+        /* Text box supaya gampang dibaca */
+        #intro .message {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
 
-    .name {
-      font-family: sans-serif;
-      position: absolute;
-      top: 30%;
-      left: 0;
-      width: 100%;
-      height: 70%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: black;
-      text-align: center;
-      font-size: 20px;
-      text-shadow: 0 0 3px #ffffff;
-      user-select: none;
-      pointer-events: none;
-      z-index: 5;
-    }
+        /* Hide class */
+        #intro.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
 
-    .name span {
-      background-color: rgba(255, 255, 255, .6);
-    }
+                /* Intro overlay */
+        #intro {
+            position: fixed;
+            inset: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 9999;
+            font-family: 'Anonymous Pro', monospace;
+            padding: 20px;
+            color: black;
+            line-height: 1.6;
+            font-size: 18px;
+            opacity: 1;
+            transition: opacity 2s ease;
+            overflow: hidden;
+        }
 
-    .render-toggle {
-      position: fixed;
-      left: 0;
-      bottom: 0;
-      z-index: 10;
-      font-family: sans-serif;
-      font-size: 15px;
-      text-shadow: 0 0 4px #ffffff;
-      user-select: none;
-      padding: 0 0 15px 20px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
+        /* Vignette effect */
+        #intro::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.4) 100%);
+            pointer-events: none;
+        }
 
-    /* Cahaya buram (glow) */
-    body::before {
-      content: '';
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      top: -150px;
-      left: -150px;
-      background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
-      filter: blur(120px);
-      z-index: 0;
-      pointer-events: none;
-      animation: glow 6s ease-in-out infinite alternate;
-    }
+        /* Noise effect */
+        #intro::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.15;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
 
-    @keyframes glow {
-      from { opacity: 0.3; }
-      to   { opacity: 0.7; }
-    }
+        /* Gambar bulat */
+        #intro .image-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            z-index: 1;
+            filter: blur(1px) brightness(0.95);
+        }
 
-    /* Efek vignette */
-    body::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, transparent 70%, rgba(0,0,0,0.45) 100%);
-      z-index: 3;
-      pointer-events: none;
-    }
+        #intro .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-    /* Efek noise */
-    .noise {
-      position: absolute;
-      inset: 0;
-      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-      opacity: 0.15;
-      mix-blend-mode: overlay;
-      z-index: 2;
-      pointer-events: none;
-    }
-  </style>
+        /* Tambahan noise di gambar */
+        #intro .image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.2;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        /* Text box */
+        #intro .message {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        /* Fade-out animation */
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.1);
+            }
+        }
+
+        #intro.hide {
+            animation: fadeOut 2s forwards ease;
+        }
+    </style>
 </head>
-<body>
-  <div class="container">
-    <canvas id="canvas"></canvas>
-    <div class="noise"></div>
-    <div class="name">
-      <span></span>
-    </div>
-    <div class="render-toggle">freeze</div>
-  </div>
 
-  <!-- Fragment Shader -->
-  <script type="x-shader/x-fragment" id="fragmentShader">
+<body>
+    <!-- Intro Overlay -->
+    <div id="intro">
+        <!-- image -->
+        <div class="image-wrapper">
+            <img src="gracia.jpg" alt="circle-img">
+        </div>
+
+        <div class="message">
+            Happy birthday to one of the most incredible people I know.
+            I hope your day is filled with joy, laughter, and everything that makes you happy.
+            May this new year of your life be the best one yet, full of new adventures, endless possibilities,
+            and all the happiness you deserve.
+        </div>
+    </div>
+
+    <div class="container">
+        <canvas id="canvas"></canvas>
+        <div class="noise"></div>
+        <div class="name"><span></span></div>
+        <div class="render-toggle">freeze</div>
+    </div>
+    <div class="container">
+        <canvas id="canvas"></canvas>
+        <div class="noise"></div>
+        <div class="name">
+            <span></span>
+        </div>
+        <div class="render-toggle">freeze</div>
+    </div>
+
+    <!-- <audio id="bg-music" autoplay loop muted>
+        <source src="favella.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio> -->
+
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                const intro = document.getElementById("intro");
+                intro.classList.add("hide");
+                intro.addEventListener("animationend", () => intro.remove());
+            }, 5000); // tampil selama 3 detik
+        });
+    </script>
+
+    <!-- Fragment Shader -->
+    <script type="x-shader/x-fragment" id="fragmentShader">
+
     uniform float u_ratio;
     uniform vec2 u_point;
     uniform float u_time;
@@ -245,8 +328,8 @@
     }
   </script>
 
-  <!-- Vertex Shader -->
-  <script type="x-shader/x-vertex" id="vertexShader">
+    <!-- Vertex Shader -->
+    <script type="x-shader/x-vertex" id="vertexShader">
     varying vec2 vUv;
     void main() {
         vUv = uv;
@@ -254,124 +337,138 @@
     }
   </script>
 
-  <!-- Main Script -->
-  <script type="module">
-    import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.151.0/three.module.js";
-
-    const canvasEl = document.querySelector("#canvas");
-    const toggleEl = document.querySelector(".render-toggle");
-
-    const pointer = { x: .65, y: .3, clicked: true };
-
-    // Demo click preview
-    window.setTimeout(() => { pointer.x = .75; pointer.y = .5; pointer.clicked = true; }, 400);
-    window.setTimeout(() => { pointer.x = .4; pointer.y = .5; pointer.clicked = true; }, 700);
-
-    let isStart = true;
-    let isRendering = true;
-
-    let renderer, shaderScene, mainScene, sceneTest, renderTargets, camera, clock;
-    let basicMaterial, shaderMaterial;
-    const backgroundColor = new THREE.Color(0xffffff);
-
-    initScene();
-    updateSize();
-    window.addEventListener("resize", updateSize);
-
-    function handleClickOrTouch(e) {
-        e.preventDefault();
-        if (e.target !== toggleEl) {
-            let clientX, clientY;
-            if (e.type === "click") { clientX = e.clientX; clientY = e.clientY; }
-            else if (e.type === "touchstart") {
-                const touch = e.touches[0]; clientX = touch.clientX; clientY = touch.clientY;
-            }
-            pointer.x = clientX / window.innerWidth;
-            pointer.y = clientY / window.innerHeight;
-            pointer.clicked = true;
-            isRendering = true;
-        } else {
-            isRendering = !isRendering;
-        }
-        toggleEl.innerHTML = isRendering ? "freeze" : "unfreeze";
-    }
-    window.addEventListener("click", handleClickOrTouch);
-    window.addEventListener("touchstart", handleClickOrTouch);
-
-    render();
-
-    function initScene() {
-        renderer = new THREE.WebGLRenderer({ canvas: canvasEl, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        shaderScene = new THREE.Scene();
-        mainScene = new THREE.Scene();
-        sceneTest = new THREE.Scene();
-        camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-        clock = new THREE.Clock();
-        renderTargets = [
-            new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight),
-            new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight),
-        ];
-        const planeGeometry = new THREE.PlaneGeometry(2, 2);
-        shaderMaterial = new THREE.ShaderMaterial({
-            uniforms: {
-                u_ratio: { value: window.innerWidth / window.innerHeight },
-                u_point: { value: new THREE.Vector2(pointer.x, pointer.y) },
-                u_time: { value: 0. },
-                u_stop_time: { value: 0. },
-                u_stop_randomizer: { value: new THREE.Vector3(0, 0, 0) },
-                u_texture: { value: null },
-                u_background_color: { value: backgroundColor }
-            },
-            vertexShader: document.getElementById("vertexShader").textContent,
-            fragmentShader: document.getElementById("fragmentShader").textContent,
-            transparent: true
+    <script>
+        const audio = document.getElementById("bg-music");
+        window.addEventListener("load", () => {
+            audio.muted = false;
+            audio.play().catch(() => {
+                document.addEventListener("click", () => {
+                    audio.muted = false;
+                    audio.play();
+                }, { once: true });
+            });
         });
-        basicMaterial = new THREE.MeshBasicMaterial({ transparent: true });
-        const backgroundColorMaterial = new THREE.MeshBasicMaterial({ color: backgroundColor, transparent: true });
-        const planeBasic = new THREE.Mesh(planeGeometry, basicMaterial);
-        const planeShader = new THREE.Mesh(planeGeometry, shaderMaterial);
-        const coloredPlane = new THREE.Mesh(planeGeometry, backgroundColorMaterial);
-        shaderScene.add(planeShader);
-        mainScene.add(coloredPlane);
-        renderer.setRenderTarget(renderTargets[0]);
-        renderer.render(mainScene, camera);
-        mainScene.remove(coloredPlane);
-        mainScene.add(planeBasic);
-    }
+    </script>
 
-    function render() {
-        requestAnimationFrame(render);
-        const delta = clock.getDelta();
-        if (isRendering) {
-            shaderMaterial.uniforms.u_texture.value = renderTargets[0].texture;
-            shaderMaterial.uniforms.u_time.value = clock.getElapsedTime() + .9;
-            if (pointer.clicked) {
-                shaderMaterial.uniforms.u_point.value = new THREE.Vector2(pointer.x, 1 - pointer.y);
-                shaderMaterial.uniforms.u_stop_randomizer.value = new THREE.Vector3(Math.random(), Math.random(), Math.random());
-                if (isStart) {
-                    shaderMaterial.uniforms.u_stop_randomizer.value = new THREE.Vector3(.5, 1, 1);
-                    isStart = false;
+    <!-- Main Script -->
+    <script type="module">
+        import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.151.0/three.module.js";
+
+        const canvasEl = document.querySelector("#canvas");
+        const toggleEl = document.querySelector(".render-toggle");
+
+        const pointer = { x: .65, y: .3, clicked: true };
+
+        // Demo click preview
+        window.setTimeout(() => { pointer.x = .75; pointer.y = .5; pointer.clicked = true; }, 400);
+        window.setTimeout(() => { pointer.x = .4; pointer.y = .5; pointer.clicked = true; }, 700);
+
+        let isStart = true;
+        let isRendering = true;
+
+        let renderer, shaderScene, mainScene, sceneTest, renderTargets, camera, clock;
+        let basicMaterial, shaderMaterial;
+        const backgroundColor = new THREE.Color(0xffffff);
+
+        initScene();
+        updateSize();
+        window.addEventListener("resize", updateSize);
+
+        function handleClickOrTouch(e) {
+            e.preventDefault();
+            if (e.target !== toggleEl) {
+                let clientX, clientY;
+                if (e.type === "click") { clientX = e.clientX; clientY = e.clientY; }
+                else if (e.type === "touchstart") {
+                    const touch = e.touches[0]; clientX = touch.clientX; clientY = touch.clientY;
                 }
-                shaderMaterial.uniforms.u_stop_time.value = 0.;
-                pointer.clicked = false;
+                pointer.x = clientX / window.innerWidth;
+                pointer.y = clientY / window.innerHeight;
+                pointer.clicked = true;
+                isRendering = true;
+            } else {
+                isRendering = !isRendering;
             }
-            shaderMaterial.uniforms.u_stop_time.value += delta;
-            renderer.setRenderTarget(renderTargets[1]);
-            renderer.render(shaderScene, camera);
-            basicMaterial.map = renderTargets[1].texture;
-            renderer.setRenderTarget(null);
-            renderer.render(mainScene, camera);
-            let tmp = renderTargets[0];
-            renderTargets[0] = renderTargets[1];
-            renderTargets[1] = tmp;
+            toggleEl.innerHTML = isRendering ? "freeze" : "unfreeze";
         }
-    }
+        window.addEventListener("click", handleClickOrTouch);
+        window.addEventListener("touchstart", handleClickOrTouch);
 
-    function updateSize() {
-        shaderMaterial.uniforms.u_ratio.value = window.innerWidth / window.innerHeight;
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    }
-  </script>
+        render();
+
+        function initScene() {
+            renderer = new THREE.WebGLRenderer({ canvas: canvasEl, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            shaderScene = new THREE.Scene();
+            mainScene = new THREE.Scene();
+            sceneTest = new THREE.Scene();
+            camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            clock = new THREE.Clock();
+            renderTargets = [
+                new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight),
+                new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight),
+            ];
+            const planeGeometry = new THREE.PlaneGeometry(2, 2);
+            shaderMaterial = new THREE.ShaderMaterial({
+                uniforms: {
+                    u_ratio: { value: window.innerWidth / window.innerHeight },
+                    u_point: { value: new THREE.Vector2(pointer.x, pointer.y) },
+                    u_time: { value: 0. },
+                    u_stop_time: { value: 0. },
+                    u_stop_randomizer: { value: new THREE.Vector3(0, 0, 0) },
+                    u_texture: { value: null },
+                    u_background_color: { value: backgroundColor }
+                },
+                vertexShader: document.getElementById("vertexShader").textContent,
+                fragmentShader: document.getElementById("fragmentShader").textContent,
+                transparent: true
+            });
+            basicMaterial = new THREE.MeshBasicMaterial({ transparent: true });
+            const backgroundColorMaterial = new THREE.MeshBasicMaterial({ color: backgroundColor, transparent: true });
+            const planeBasic = new THREE.Mesh(planeGeometry, basicMaterial);
+            const planeShader = new THREE.Mesh(planeGeometry, shaderMaterial);
+            const coloredPlane = new THREE.Mesh(planeGeometry, backgroundColorMaterial);
+            shaderScene.add(planeShader);
+            mainScene.add(coloredPlane);
+            renderer.setRenderTarget(renderTargets[0]);
+            renderer.render(mainScene, camera);
+            mainScene.remove(coloredPlane);
+            mainScene.add(planeBasic);
+        }
+
+        function render() {
+            requestAnimationFrame(render);
+            const delta = clock.getDelta();
+            if (isRendering) {
+                shaderMaterial.uniforms.u_texture.value = renderTargets[0].texture;
+                shaderMaterial.uniforms.u_time.value = clock.getElapsedTime() + .9;
+                if (pointer.clicked) {
+                    shaderMaterial.uniforms.u_point.value = new THREE.Vector2(pointer.x, 1 - pointer.y);
+                    shaderMaterial.uniforms.u_stop_randomizer.value = new THREE.Vector3(Math.random(), Math.random(), Math.random());
+                    if (isStart) {
+                        shaderMaterial.uniforms.u_stop_randomizer.value = new THREE.Vector3(.5, 1, 1);
+                        isStart = false;
+                    }
+                    shaderMaterial.uniforms.u_stop_time.value = 0.;
+                    pointer.clicked = false;
+                }
+                shaderMaterial.uniforms.u_stop_time.value += delta;
+                renderer.setRenderTarget(renderTargets[1]);
+                renderer.render(shaderScene, camera);
+                basicMaterial.map = renderTargets[1].texture;
+                renderer.setRenderTarget(null);
+                renderer.render(mainScene, camera);
+                let tmp = renderTargets[0];
+                renderTargets[0] = renderTargets[1];
+                renderTargets[1] = tmp;
+            }
+        }
+
+        function updateSize() {
+            shaderMaterial.uniforms.u_ratio.value = window.innerWidth / window.innerHeight;
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+    </script>
 </body>
+
 </html>
