@@ -58,7 +58,7 @@
             pointer-events: none;
         }
 
-                /* Intro overlay */
+        /* Intro overlay */
         #intro {
             position: fixed;
             inset: 0;
@@ -102,8 +102,8 @@
         /* Gambar bulat */
         #intro .image-wrapper {
             position: relative;
-            width: 120px;
-            height: 120px;
+            width: min(120px, 30vw);
+            height: min(120px, 30vw);
             border-radius: 50%;
             overflow: hidden;
             margin-bottom: 20px;
@@ -117,22 +117,15 @@
             object-fit: cover;
         }
 
-        /* Tambahan noise di gambar */
-        #intro .image-wrapper::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-            opacity: 0.2;
-            mix-blend-mode: overlay;
-            pointer-events: none;
-        }
-
         /* Text box */
         #intro .message {
             position: relative;
             z-index: 1;
-            max-width: 700px;
+            max-width: 90vw;
+            word-wrap: break-word;
+            font-size: clamp(14px, 2vw, 18px);
+            line-height: 1.6;
+            margin: 0 auto;
         }
 
         /* Fade-out animation */
@@ -151,6 +144,18 @@
         #intro.hide {
             animation: fadeOut 2s forwards ease;
         }
+
+        /* Responsive adjustment */
+        @media (max-width: 480px) {
+            #intro {
+                padding: 10px;
+            }
+
+            #intro .message {
+                font-size: 14px;
+                line-height: 1.4;
+            }
+        }
     </style>
 </head>
 
@@ -159,7 +164,7 @@
     <div id="intro">
         <!-- image -->
         <div class="image-wrapper">
-            <img src="gracia.jpg" alt="circle-img">
+            <img src="gracia.jpg">
         </div>
 
         <div class="message">
@@ -185,10 +190,10 @@
         <div class="render-toggle">freeze</div>
     </div>
 
-    <!-- <audio id="bg-music" autoplay loop muted>
+    <audio id="bg-music" autoplay loop muted>
         <source src="favella.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
-    </audio> -->
+    </audio>
 
     <script>
         window.addEventListener("load", () => {
@@ -196,7 +201,7 @@
                 const intro = document.getElementById("intro");
                 intro.classList.add("hide");
                 intro.addEventListener("animationend", () => intro.remove());
-            }, 5000); // tampil selama 3 detik
+            }, 8000); // tampil selama 3 detik
         });
     </script>
 
