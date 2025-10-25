@@ -298,7 +298,7 @@
                 noisy_cursor.y *= (1. + u_stop_randomizer.y * is_open);
                 noisy_cursor -= .02 * snoise(noisy_cursor * 10. + vec2(0., 10. * sin(.5 * t + PI)));
                 vec3 flower_color = u_background_color;
-                flower_color -= normalize(vec3(.5 + .5 * sin(2. * u_time), .3, .5 + .5 * sin(2. * u_time + PI)));
+                flower_color -= normalize(vec3(.6 + .5 * sin(2. * u_time), .4, .3 + .3 * sin(2. * u_time + PI)));
                 color -= .4 * get_dot_shape(noisy_cursor, 1.5 * radius, .0) * flower_color;
                 color = .7 * color + .3 * mix(u_background_color, color, 1. - get_dot_shape(noisy_cursor, radius, 0.));
                 noisy_cursor.y -= .02;
