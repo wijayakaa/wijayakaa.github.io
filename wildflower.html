@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Abstract art of a WildFlower">
+    <meta name="description" content="An art of a WildFlower">
     <title>Wild Flower</title>
     <style>
-        /* Intro overlay */
         #intro {
             position: fixed;
             inset: 0;
@@ -25,7 +24,6 @@
             transition: opacity 2s ease;
         }
 
-        /* Vignette effect */
         #intro::after {
             content: '';
             position: absolute;
@@ -34,7 +32,6 @@
             pointer-events: none;
         }
 
-        /* Noise effect */
         #intro::before {
             content: '';
             position: absolute;
@@ -61,13 +58,11 @@
             max-width: 700px;
         }
 
-        /* Hide class */
         #intro.hide {
             opacity: 0;
             pointer-events: none;
         }
 
-        /* Intro overlay */
         #intro {
             position: fixed;
             inset: 0;
@@ -88,7 +83,6 @@
             overflow: hidden;
         }
 
-        /* Vignette effect */
         #intro::after {
             content: '';
             position: absolute;
@@ -97,7 +91,6 @@
             pointer-events: none;
         }
 
-        /* Noise effect */
         #intro::before {
             content: '';
             position: absolute;
@@ -108,7 +101,6 @@
             pointer-events: none;
         }
 
-        /* Gambar bulat */
         #intro .image-wrapper {
             width: 120px;
             height: 120px;
@@ -135,7 +127,6 @@
             margin: 0 auto;
         }
 
-        /* Fade-out animation */
         @keyframes fadeOut {
             0% {
                 opacity: 1;
@@ -152,7 +143,6 @@
             animation: fadeOut 2s forwards ease;
         }
 
-        /* Responsive adjustment */
         @media (max-width: 480px) {
             #intro {
                 padding: 10px;
@@ -169,7 +159,7 @@
 <body>
     <!-- Intro Overlay -->
     <div id="intro">
-        <!-- image -->
+        
         <div class="image-wrapper">
             <img src="/img/gracia.jpg" alt="Foto" width="120" height="120" loading="lazy">
         </div>
