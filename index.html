@@ -1,1 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>wijayaka.me</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
 
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-color: #3B0270; /* deep purple */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      font-family: 'Anonymous Pro', monospace;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: #FFF1F1;
+      font-weight: bold;
+      margin-bottom: 15px;
+      z-index: 10;
+      position: relative;
+      display: inline-block;
+      border-bottom: 3px dashed #E9B3FB;
+      padding-bottom: 5px;
+    }
+
+    p {
+      max-width: 600px;
+      color: #FFF1F1;
+      font-size: 18px;
+      line-height: 1.5;
+      margin: 5px 20px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .note {
+      font-size: 14px;
+      font-weight: bold;
+      font-style: italic;
+      color: #E9B3FB;
+      margin-top: 10px;
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Watermark background */
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-20deg);
+      font-size: 100px;
+      font-weight: bold;
+      color: rgba(233, 179, 251, 0.07); /* soft lavender transparent */
+      white-space: nowrap;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #decorative-text {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .char {
+      position: absolute;
+      opacity: 0;
+      transform: scale(0) rotate(0deg);
+      transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      display: inline-block;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .char.visible {
+      opacity: 0.5;
+      transform: scale(1) rotate(360deg);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-10px) rotate(90deg);
+      }
+      50% {
+        transform: translateY(-5px) rotate(180deg);
+      }
+      75% {
+        transform: translateY(-15px) rotate(270deg);
+      }
+    }
+
+    /* Credit lagu */
+    .credit {
+      position: fixed;
+      bottom: 10px;
+      font-size: 12px;
+      color: #E9B3FB;
+      opacity: 0.7;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>wijayaka.me</h1>
+  <p>
+    A place for coding experiments, random ideas, and free space.<br>
+    no content yet, but it will become a creative playground.<br>
+    Stay tuned for the updates
+  </p>
+  <div class="note">~Tap background to play music~</div>
+
+  <!-- Watermark background -->
+  <div class="watermark">WIJAYAKA</div>
+
+  <div id="decorative-text"></div>
+
+  <audio id="bg-music" autoplay loop muted>
+    <source src="win-or-lose.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+<!--   Credit lagu -->
+  <div class="credit">🎵 "Win or Lose" — BAGNIVAN ft. bwaz</div>
+
+  <script>
+    const audio = document.getElementById("bg-music");
+    window.addEventListener("load", () => {
+      audio.muted = false;
+      audio.play().catch(() => {
+        document.addEventListener("click", () => {
+          audio.muted = false;
+          audio.play();
+        }, { once: true });
+      });
+    });
+
+    function spreadText() {
+      const decorativeText = "✦✧✩★☆☽☾♪♬✿❀❁♡✪✫✬ꫂ❁❃✵✶✷✸✹✻✾✿";
+      const container = document.getElementById('decorative-text');
+      const chars = Array.from(decorativeText);
+
+      const getRandPos = () => {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const pad = 50;
+        return {
+          x: Math.random() * (vw - pad * 2) + pad,
+          y: Math.random() * (vh - pad * 2) + pad
+        };
+      };
+
+      chars.forEach((char, index) => {
+        const span = document.createElement('span');
+        const pos = getRandPos();
+        const colors = ["#6F00FF", "#E9B3FB", "#FFF1F1", "#FF66B2"];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        const sizeVariation = 0.8 + Math.random() * 1.2;
+        const animationDelay = Math.random() * 2;
+
+        span.textContent = char;
+        span.className = 'char';
+        span.style.left = pos.x + 'px';
+        span.style.top = pos.y + 'px';
+        span.style.color = randomColor;
+        span.style.fontSize = (20 * sizeVariation) + 'px';
+        span.style.animationDelay = animationDelay + 's';
+
+        container.appendChild(span);
+
+        setTimeout(() => {
+          span.classList.add('visible');
+        }, index * 120 + Math.random() * 300);
+      });
+    }
+
+    window.addEventListener('load', spreadText);
+  </script>
+</body>
+
+</html>
