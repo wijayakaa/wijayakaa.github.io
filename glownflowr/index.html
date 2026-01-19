@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>White Canvas</title>
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: white;
+            overflow: hidden;
+            height: 100%;
+            font-family: 'Anonymous Pro', monospace;
+        }
+
+        /* INTRO CANVAS */
+        #intro {
+            position: fixed;
+            inset: 0;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 9999;
+        }
+
+        /* VIGNETTE */
+        #intro::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle,
+                    rgba(0, 0, 0, 0) 60%,
+                    rgba(0, 0, 0, 0.35) 100%);
+            pointer-events: none;
+        }
+
+        /* NOISE */
+        #intro::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.12;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        /* TEXT */
+        .message {
+            max-width: 80vw;
+            font-size: clamp(16px, 2vw, 20px);
+            line-height: 1.7;
+            color: black;
+            opacity: 1;
+            transition: opacity 2s ease;
+            z-index: 1;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="intro">
+        <div class="message" id="typed-text"></div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="bg-music" loop>
+        <source src="../iwas.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* ===============================
+           TEXT SEQUENCE CONFIG
+        ================================ */
+        const texts = [
+            "Hey girl, i know youll check this site",
+            "I just made something",
+            "Again",
+            "Semua bunga menyimpan cahaya, dan di dalam setiap cahaya yang datang akan ada rasa yang cukup hangat",
+            "WIJAYAKA",
+            "Sh00tz to my brother who helped me create each floor",
+            "ALYARANA",
+            "ASHIKATA - SHADE - SKYPOO - DEVLEMBURHAMPIRSEKARAT"
+        ];
+
+        const TOTAL_DURATION = 45000; // 45 seconds total
+        const TYPING_SPEED = 40;      // ms per character
+        const FADE_DURATION = 2000;  // fade out duration
+
+        /* ===============================
+           ELEMENTS
+        ================================ */
+        const textEl = document.getElementById("typed-text");
+        const audio = document.getElementById("bg-music");
+
+        /* ===============================
+           STATE
+        ================================ */
+        let index = 0;
+        let charIndex = 0;
+        let audioStarted = false;
+        const perTextDuration = TOTAL_DURATION / texts.length;
+
+        /* ===============================
+           FUNCTIONS
+        ================================ */
+        function typeText(text, done) {
+            textEl.textContent = "";
+            textEl.style.opacity = 1;
+            charIndex = 0;
+
+            const typing = setInterval(() => {
+                if (charIndex < text.length) {
+                    textEl.textContent += text.charAt(charIndex);
+                    charIndex++;
+                } else {
+                    clearInterval(typing);
+                    const remainingTime =
+                        perTextDuration -
+                        (text.length * TYPING_SPEED) -
+                        FADE_DURATION;
+
+                    setTimeout(() => fadeOut(done), Math.max(500, remainingTime));
+                }
+            }, TYPING_SPEED);
+        }
+
+        function fadeOut(done) {
+            textEl.style.opacity = 0;
+            setTimeout(done, FADE_DURATION);
+        }
+
+        function playSequence() {
+            if (index >= texts.length) {
+                // END STATE: WHITE + VIGNETTE ONLY
+                textEl.textContent = "";
+                textEl.style.opacity = 0;
+                return;
+            }
+
+            typeText(texts[index], () => {
+                index++;
+                playSequence();
+            });
+        }
+
+        /* ===============================
+           START ON USER INTERACTION
+        ================================ */
+        function startExperience() {
+            if (!audioStarted) {
+                audio.play().catch(() => { });
+                audioStarted = true;
+                playSequence();
+            }
+        }
+
+        window.addEventListener("click", startExperience, { once: true });
+        window.addEventListener("touchstart", startExperience, { once: true });
+    </script>
+
+</body>
+
+</html>
