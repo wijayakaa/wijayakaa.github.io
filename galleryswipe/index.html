@@ -3,36 +3,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chldood Gallery swipper</title>
-    <meta name="description"
-        content="I am a creative developer of Indonesian websites. I like to create interesting, creative, and interactive websites." />
-    <meta data-n-head="ssr" data-hid="description" name="description"
-        content="I am a creative developer of Indonesian websites. I like to create interesting, creative, and interactive websites.">
-    <meta data-n-head="ssr" data-hid="og:description" property="og:description"
-        content="I am a creative developer of Indonesian websites. I like to create interesting, creative, and interactive websites.">
-    <meta data-n-head="ssr" data-hid="twitter:description" property="twitter:description"
-        content="I am a creative developer of Indonesian websites. I like to create interesting, creative, and interactive websites.">
+    <title>Gallery swipper</title>
+    <meta name="description" content="I am a creative developer of Indonesian websites. I like to create interesting, creative, and interactive websites." />
     <link href="/img/baratha.jpg" rel="icon" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="styles.css" />
 </head>
 
 <body>
-    <audio id="bg-music" loop>
-        <source src="../favella.mp3" type="audio/mpeg">
+    <audio id="bg-music" loop preload="auto" playsinline>
+        <source src="favella.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
     </audio>
-    <script>
-        const audio = document.getElementById("bg-music");
-        window.addEventListener("load", () => {
-            audio.muted = false;
-            audio.play().catch(() => {
-                document.addEventListener("click", () => {
-                    audio.muted = false;
-                    audio.play();
-                }, { once: true });
-            });
-        });
-    </script>
     <main>
         <div class="content">
             <img class="content__img" src="../bara/1.JPG" />
