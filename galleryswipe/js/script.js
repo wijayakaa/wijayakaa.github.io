@@ -1,8 +1,9 @@
 {
-  const body = document.body;
+  const contentEl = document.querySelector(".content");
   const tl = gsap.timeline();
 
-  tl.from(".line span", 1.8, {
+  tl.from(".line span", {
+    duration: 1.8,
     y: 100,
     ease: "power4.out",
     delay: 1,
@@ -18,22 +19,25 @@
   };
 
   const getMousePos = (ev) => {
-    let posx = 0;
-    let posy = 0;
-    if (!ev) ev = window.event;
-    if (ev.pageX || ev.pageY) {
-      posx = ev.pageX;
-      posy = ev.pageY;
-    } else if (ev.clientX || ev.clientY) {
-      posx = ev.clientX + body.scrollLeft + docEl.scrollLeft;
-      posy = ev.clientY + body.scrollTop + docEl.scrollTop;
-    }
-    return { x: posx, y: posy };
+    const rect = contentEl.getBoundingClientRect();
+    return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
   };
 
-  let mousePos = (lastMousePos = cacheMousePos = { x: 0, y: 0 });
+  let mousePos = { x: 0, y: 0 };
+  let lastMousePos = { x: 0, y: 0 };
+  let cacheMousePos = { x: 0, y: 0 };
+  let pointerType = "mouse";
 
-  window.addEventListener("mousemove", (ev) => (mousePos = getMousePos(ev)));
+  window.addEventListener("pointermove", (ev) => {
+    mousePos = getMousePos(ev);
+    pointerType = ev.pointerType || "mouse";
+  }, { passive: true });
+
+  contentEl.addEventListener("pointerdown", (ev) => {
+    if (ev.pointerType === "touch" && contentEl.setPointerCapture) {
+      contentEl.setPointerCapture(ev.pointerId);
+    }
+  });
 
   const getMouseDistance = () =>
     MathUtils.distance(mousePos.x, mousePos.y, lastMousePos.x, lastMousePos.y);
@@ -86,7 +90,8 @@
         0.1
       );
 
-      if (distance > this.threshold) {
+      const movementThreshold = pointerType === "touch" ? 42 : this.threshold;
+      if (distance > movementThreshold) {
         this.showNextImage();
         ++this.zIndexVal;
         this.imgPosition =
@@ -129,8 +134,8 @@
         )
         .to(
           img.DOM.el,
-          0.9,
           {
+            duration: 0.9,
             ease: "expo.out",
             x: mousePos.x - img.rect.width / 2,
             y: mousePos.y - img.rect.height / 2,
@@ -139,8 +144,8 @@
         )
         .to(
           img.DOM.el,
-          1,
           {
+            duration: 1,
             ease: "power1.out",
             opacity: 0,
           },
@@ -148,8 +153,8 @@
         )
         .to(
           img.DOM.el,
-          1,
           {
+            duration: 1,
             ease: "quint.out",
             scale: 0.2,
           },
@@ -197,52 +202,21 @@ var documentTitle = document.title + " ― ";
 //   window.open("assets/cv.pdf", "_blank");
 // });
 
-document.addEventListener("DOMContentLoaded", () => {
-  const audio = document.getElementById("bg-audio");
-  const audioToggle = document.getElementById("audio-toggle");
+const audio = document.getElementById("bg-music");
+let audioStartPromise = null;
 
-  gsap.fromTo(
-    audioToggle,
-    { opacity: 0 },
-    { opacity: 1, duration: 0.2, delay: 2, ease: "expo.out" }
-  );
+function startAudioFromGesture() {
+  if (!audio || !audio.paused || audioStartPromise) return;
 
-  let isPlaying = false;
+  audioStartPromise = audio.play()
+    .catch((error) => {
+      console.warn("Audio belum bisa diputar:", error);
+    })
+    .finally(() => {
+      audioStartPromise = null;
+    });
+}
 
-  function toggleAudio() {
-    if (isPlaying) {
-      audio.pause();
-      audioToggle.textContent = "▶";
-    } else {
-      audio.play().catch((error) => {
-        console.log("Autoplay gagal, menunggu interaksi user...");
-      });
-      audioToggle.textContent = "❚❚";
-    }
-    isPlaying = !isPlaying;
-  }
-
-  audioToggle.addEventListener("click", toggleAudio);
-
-  audio.muted = false;
-});
-
-const works = document.querySelector(".works");
-
-gsap.fromTo(
-  works,
-  { opacity: 0 },
-  { opacity: 1, duration: 0.5, delay: 2, ease: "expo.out" }
-);
-
-works.addEventListener("mouseover", () => {
-  works.innerHTML = "Open";
-});
-
-works.addEventListener("mouseout", () => {
-  works.innerHTML = "Works";
-});
-
-works.addEventListener("click", () => {
-  window.open("https://orrisyn.netlify.app/", "_blank");
-});
+// Android may begin with a swipe; either gesture can unlock audio playback.
+window.addEventListener("pointerdown", startAudioFromGesture, { passive: true });
+window.addEventListener("click", startAudioFromGesture);
