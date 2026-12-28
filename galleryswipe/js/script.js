@@ -1,11 +1,10 @@
 {
   const contentEl = document.querySelector(".content");
-  const tl = gsap.timeline();
+  const tl = new TimelineMax();
 
-  tl.from(".line span", {
-    duration: 1.8,
+  tl.from(".line span", 1.8, {
     y: 100,
-    ease: "power4.out",
+    ease: Power4.easeOut,
     delay: 1,
     skewY: 7,
     stagger: {
@@ -59,7 +58,7 @@
     }
 
     isActive() {
-      return gsap.isTweening(this.DOM.el) || this.DOM.el.style.opacity != 0;
+      return TweenMax.isTweening(this.DOM.el) || this.DOM.el.style.opacity != 0;
     }
   }
 
@@ -116,10 +115,9 @@
 
     showNextImage() {
       const img = this.images[this.imgPosition];
-      gsap.killTweensOf(img.DOM.el);
+      TweenMax.killTweensOf(img.DOM.el);
 
-      gsap
-        .timeline()
+      new TimelineMax()
         .set(
           img.DOM.el,
           {
@@ -134,9 +132,9 @@
         )
         .to(
           img.DOM.el,
+          0.9,
           {
-            duration: 0.9,
-            ease: "expo.out",
+            ease: Expo.easeOut,
             x: mousePos.x - img.rect.width / 2,
             y: mousePos.y - img.rect.height / 2,
           },
@@ -144,18 +142,18 @@
         )
         .to(
           img.DOM.el,
+          1,
           {
-            duration: 1,
-            ease: "power1.out",
+            ease: Power1.easeOut,
             opacity: 0,
           },
           0.4
         )
         .to(
           img.DOM.el,
+          1,
           {
-            duration: 1,
-            ease: "quint.out",
+            ease: Quint.easeOut,
             scale: 0.2,
           },
           0.4
