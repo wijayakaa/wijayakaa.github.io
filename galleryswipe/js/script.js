@@ -26,6 +26,9 @@
   let lastMousePos = { x: 0, y: 0 };
   let cacheMousePos = { x: 0, y: 0 };
   let pointerType = "mouse";
+  let pointerStart = null;
+  let imageTrail = null;
+  let pendingTapPosition = null;
 
   window.addEventListener("pointermove", (ev) => {
     mousePos = getMousePos(ev);
@@ -33,9 +36,37 @@
   }, { passive: true });
 
   contentEl.addEventListener("pointerdown", (ev) => {
+    const position = getMousePos(ev);
+    pointerStart = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
+    pointerType = ev.pointerType || "mouse";
+    mousePos = position;
+    lastMousePos = position;
+    cacheMousePos = position;
+
     if (ev.pointerType === "touch" && contentEl.setPointerCapture) {
       contentEl.setPointerCapture(ev.pointerId);
     }
+  });
+
+  window.addEventListener("pointerup", (ev) => {
+    if (!pointerStart || pointerStart.id !== ev.pointerId) return;
+
+    const start = pointerStart;
+    pointerStart = null;
+    const travel = MathUtils.distance(start.x, start.y, ev.clientX, ev.clientY);
+
+    if (travel <= 12) {
+      const position = getMousePos(ev);
+      if (imageTrail) {
+        imageTrail.showAt(position);
+      } else {
+        pendingTapPosition = position;
+      }
+    }
+  });
+
+  window.addEventListener("pointercancel", () => {
+    pointerStart = null;
   });
 
   const getMouseDistance = () =>
@@ -92,9 +123,7 @@
       const movementThreshold = pointerType === "touch" ? 42 : this.threshold;
       if (distance > movementThreshold) {
         this.showNextImage();
-        ++this.zIndexVal;
-        this.imgPosition =
-          this.imgPosition < this.imagesTotal - 1 ? this.imgPosition + 1 : 0;
+        this.advanceImage();
 
         lastMousePos = mousePos;
       }
@@ -111,6 +140,20 @@
       }
 
       requestAnimationFrame(() => this.render());
+    }
+
+    showAt(position) {
+      mousePos = position;
+      lastMousePos = position;
+      cacheMousePos = position;
+      this.showNextImage();
+      this.advanceImage();
+    }
+
+    advanceImage() {
+      this.zIndexVal += 1;
+      this.imgPosition =
+        this.imgPosition < this.imagesTotal - 1 ? this.imgPosition + 1 : 0;
     }
 
     showNextImage() {
@@ -168,7 +211,11 @@
   };
 
   preloadImages().then(() => {
-    new ImageTrail();
+    imageTrail = new ImageTrail();
+    if (pendingTapPosition) {
+      imageTrail.showAt(pendingTapPosition);
+      pendingTapPosition = null;
+    }
   });
 }
 
