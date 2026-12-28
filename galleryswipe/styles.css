@@ -143,10 +143,14 @@ body {
     margin-left: -5px;
   }
   .line {
-    height:50px;
+    width: 90%;
+    height: clamp(34px, 12vw, 50px);
   }
 
   .line span {
-    font-size: 1.5rem;
+    width: 100%;
+    font-size: clamp(0.9rem, 4.8vw, 1.5rem);
+    line-height: 1.2;
+    white-space: nowrap;
   }
 }
