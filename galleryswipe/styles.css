@@ -14,11 +14,14 @@ body {
 }
 
 .content {
-  height: 300px;
+  height: 100vh;
+  height: 100svh;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  touch-action: none;
+  overflow: hidden;
 }
 
 .cv, .works {
